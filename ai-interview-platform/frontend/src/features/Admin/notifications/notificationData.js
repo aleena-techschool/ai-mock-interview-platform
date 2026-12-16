@@ -1,6 +1,7 @@
 export const notificationData = [
     {
         id: 1,
+        type: "Batch",
         title: "Mock Interview Scheduled",
         description:
             "Your AI mock interview for MERN Stack Development is scheduled for today at 3:00 PM.",
@@ -9,6 +10,7 @@ export const notificationData = [
     },
     {
         id: 2,
+        type: "Student",
         title: "Interview Completed",
         description:
             "Your mock interview has been completed. Your performance report is now available.",
@@ -17,6 +19,7 @@ export const notificationData = [
     },
     {
         id: 3,
+        type: "Student",
         title: "Performance Report Available",
         description:
             "Your latest AI interview report, including score and feedback, is ready to view.",
@@ -25,6 +28,7 @@ export const notificationData = [
     },
     {
         id: 4,
+        type: "Batch",
         title: "Interview Reminder",
         description:
             "Reminder: You have an AI mock interview scheduled in 30 minutes.",
@@ -33,6 +37,7 @@ export const notificationData = [
     },
     {
         id: 5,
+        type: "Course",
         title: "New Interview Available",
         description:
             "A new React.js mock interview has been added to your assigned interview list.",
@@ -41,6 +46,7 @@ export const notificationData = [
     },
     {
         id: 6,
+        type: "Student",
         title: "Trainer Feedback Added",
         description:
             "Your trainer has added feedback to your recent mock interview.",
@@ -49,6 +55,7 @@ export const notificationData = [
     },
     {
         id: 7,
+        type: "Batch",
         title: "Interview Rescheduled",
         description:
             "Your upcoming mock interview has been rescheduled to September 20 at 10:00 AM.",
@@ -57,6 +64,7 @@ export const notificationData = [
     },
     {
         id: 8,
+        type: "Course",
         title: "New Course Assigned",
         description:
             "You have been assigned a new Python Interview Preparation course.",
@@ -65,6 +73,7 @@ export const notificationData = [
     },
     {
         id: 9,
+        type: "Placement",
         title: "Placement Opportunity",
         description:
             "A new placement opportunity matching your course has been added to the platform.",
@@ -73,6 +82,7 @@ export const notificationData = [
     },
     {
         id: 10,
+        type: "Student",
         title: "Profile Update Required",
         description:
             "Please update your profile details and resume before your next mock interview.",

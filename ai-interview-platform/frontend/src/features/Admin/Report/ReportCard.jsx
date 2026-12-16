@@ -136,7 +136,6 @@ function ReportCard({ item }) {
       return;
     }
 
-    console.log("Export platform report:", month, year);
     exportPlatformReport(month, year);
 
     // Your CSV export logic will come here

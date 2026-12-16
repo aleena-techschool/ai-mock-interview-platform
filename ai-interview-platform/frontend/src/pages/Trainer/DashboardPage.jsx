@@ -8,9 +8,8 @@ import TrainerTopBar from "../../features/Trainer/dashboard/Topbar";
 export default function TrainerDashboard() {
     const user = useSelector((state) => state.auth.user);
 
-    const trainerId = user ? user.trainerId : "MTR002";
+    const trainerId = user?.trainerId;
 
-    console.log("trainerId dasbordpge :",trainerId)
 
 
     return (

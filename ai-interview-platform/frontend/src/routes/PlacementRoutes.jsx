@@ -1,22 +1,13 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import RoleProtectedRoute from "./RoleProtectedRoute";
+import { ROLES } from "../services/authService";
 import LoginPage from "../pages/Placement/PlacementLogin";
 import PlacementDashboard from "../pages/Placement/DashboardPage";
 import StudentInterview from "../pages/Placement/StudentInterview";
-import InterviewResultDetails from "../features/interviews/interviewHistory/InterviewResultDetails";
 import InterviewResultDetailsPage from "../pages/InterviewResultDetailsPage";
 import PlacementPage from "../pages/Placement/PlacementManagePage";
 import NotificationPage from "../pages/Placement/NotificationPage";
 
-const PlacementProtectedRoute = ({ children }) => {
-  const token = useSelector((state) => state.auth.token);
-
-  return token ? (
-    children
-  ) : (
-    <Navigate to="/placement" replace />
-  );
-};
 
 
 export default function PlacementRoutes(){
@@ -34,9 +25,9 @@ export default function PlacementRoutes(){
                   <Route
                     path="/dashboard"
                     element={
-                      <PlacementProtectedRoute>
+                      <RoleProtectedRoute role={ROLES.PLACEMENT}>
                         <PlacementDashboard />
-                      </PlacementProtectedRoute>
+                      </RoleProtectedRoute>
                     }
                   />
 
@@ -46,9 +37,9 @@ export default function PlacementRoutes(){
         <Route
                 path="/student/:studentId"
                 element={
-                  <PlacementProtectedRoute>
+                  <RoleProtectedRoute role={ROLES.PLACEMENT}>
                     <StudentInterview />
-                  </PlacementProtectedRoute>
+                  </RoleProtectedRoute>
                 }
               />
 
@@ -56,9 +47,9 @@ export default function PlacementRoutes(){
                <Route
                 path="/students/:studId/interviews/:id"
                 element={
-                  <PlacementProtectedRoute>
+                  <RoleProtectedRoute role={ROLES.PLACEMENT}>
                     <InterviewResultDetailsPage />
-                  </PlacementProtectedRoute>
+                  </RoleProtectedRoute>
                 }
               />
 
@@ -69,9 +60,9 @@ export default function PlacementRoutes(){
               <Route
                     path="/Inactive"
                     element={
-                      <PlacementProtectedRoute>
+                      <RoleProtectedRoute role={ROLES.PLACEMENT}>
                         <PlacementDashboard />
-                      </PlacementProtectedRoute>
+                      </RoleProtectedRoute>
                     }
                   />
 
@@ -80,9 +71,9 @@ export default function PlacementRoutes(){
                    <Route
                     path="/placementmanage"
                     element={
-                      <PlacementProtectedRoute>
+                      <RoleProtectedRoute role={ROLES.PLACEMENT}>
                         <PlacementPage />
-                      </PlacementProtectedRoute>
+                      </RoleProtectedRoute>
                     }
                   />
 
@@ -90,9 +81,9 @@ export default function PlacementRoutes(){
                   <Route
                     path="/notifications"
                     element={
-                      <PlacementProtectedRoute>
+                      <RoleProtectedRoute role={ROLES.PLACEMENT}>
                         <NotificationPage />
-                      </PlacementProtectedRoute>
+                      </RoleProtectedRoute>
                     }
                   />
 

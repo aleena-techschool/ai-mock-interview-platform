@@ -134,14 +134,6 @@ export default function PlacedStudents({ id }) {
         });
     }, [placedStudents, selectedCourse, searchTerm]);
 
-    // --------------------------------------------------
-    // RESET FILTERS
-    // --------------------------------------------------
-    const clearFilters = () => {
-        setSelectedCourse("All");
-        setSearchTerm("");
-    };
-
     return (
         <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
 

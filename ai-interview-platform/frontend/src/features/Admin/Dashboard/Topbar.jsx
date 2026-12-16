@@ -4,7 +4,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 export default function AdminTopBar() {
   const user = useSelector((state) => state.auth.user);
   const navigate=useNavigate()
-  const name =  "Admin";
+  const name = user?.name || "Admin";
 
   const hour = new Date().getHours();
   const greeting = hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";

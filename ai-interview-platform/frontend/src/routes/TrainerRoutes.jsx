@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import RoleProtectedRoute from "./RoleProtectedRoute";
+import { ROLES } from "../services/authService";
 
 import TrainerLoginPage from "../pages/Trainer/LoginPage";
 import TrainerDashboard from "../pages/Trainer/DashboardPage";
@@ -12,11 +13,6 @@ import NotificationPage from "../pages/Trainer/NotificationPage";
 
 
 
-const ProtectedRoute = ({ children }) => {
-  const token = useSelector((state) => state.auth.token);
-
-  return token ? children : <Navigate to="/trainer" replace />;
-};
 
 
 export default function TrainerRoutes(){
@@ -33,9 +29,9 @@ export default function TrainerRoutes(){
 <Route
         path="/dashboard"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.TRAINER}>
             <TrainerDashboard />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
@@ -43,19 +39,19 @@ export default function TrainerRoutes(){
 <Route
         path="/batches/:batchId"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.TRAINER}>
             <BatchDetails />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
-          // -----------------------------STUDENT DETSILS------------------------
+          {/* -----------------------------STUDENT DETAILS------------------------ */}
     <Route
                     path="/student/:studentId"
                     element={
-                      <ProtectedRoute>
+                      <RoleProtectedRoute role={ROLES.TRAINER}>
                         <StudentInterview />
-                      </ProtectedRoute>
+                      </RoleProtectedRoute>
                     }
                   />
 
@@ -63,9 +59,9 @@ export default function TrainerRoutes(){
  <Route
                 path="/students/:studId/interviews/:id"
                 element={
-                  <ProtectedRoute>
+                  <RoleProtectedRoute role={ROLES.TRAINER}>
                     <InterviewResultDetailsPage />
-                  </ProtectedRoute>
+                  </RoleProtectedRoute>
                 }
               />
 
@@ -73,9 +69,9 @@ export default function TrainerRoutes(){
             <Route
                     path="/inactive/"
                     element={
-                      <ProtectedRoute>
+                      <RoleProtectedRoute role={ROLES.TRAINER}>
                         <CompletedBatch />
-                      </ProtectedRoute>
+                      </RoleProtectedRoute>
                     }
                   />
 
@@ -83,9 +79,9 @@ export default function TrainerRoutes(){
             <Route
                     path="/placementmanage/"
                     element={
-                      <ProtectedRoute>
+                      <RoleProtectedRoute role={ROLES.TRAINER}>
                         <PlacedstudentPage />
-                      </ProtectedRoute>
+                      </RoleProtectedRoute>
                     }
                   />
 
@@ -93,9 +89,9 @@ export default function TrainerRoutes(){
             <Route
                     path="/notifications"
                     element={
-                      <ProtectedRoute>
+                      <RoleProtectedRoute role={ROLES.TRAINER}>
                         <NotificationPage />
-                      </ProtectedRoute>
+                      </RoleProtectedRoute>
                     }
                   />
 

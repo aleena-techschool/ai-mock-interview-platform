@@ -4,7 +4,6 @@ import { useLocation } from "react-router-dom";
 import { courseData } from "../../../mock/student management/course";
 import { batchData } from "../../../mock/student management/batch";
 import { dummyUsers } from "../../../mock/authData";
-import { mentors } from "../../../mock/student management/mentorDetails";
 
 import ActiveBatchList from "./ActiveBatchList";
 import InactiveBatchTable from "./InactiveBatchList";
@@ -24,7 +23,7 @@ export default function CourseSelection({ onBatchSelect,isAdmin }) {
 
     const user = useSelector((state) => state.auth.user);
     
-    const mentorId=user? user.mentorId:"MTR011"
+    const mentorId = user?.mentorId
 
     const [selectedCourse, setSelectedCourse] = useState(
         courseData[0]?.courseId || null
@@ -42,18 +41,11 @@ export default function CourseSelection({ onBatchSelect,isAdmin }) {
 // Sync the status when navigating between /placement/dashboard and /placement/inactive.
 // Admin controls the status manually using the Active/Inactive toggle.
 
-   const [batchStatus, setBatchStatus] = useState(
-    isInactive ? "Inactive" : "Active"
-        );
+    // Admin toggles Active/Inactive manually; Placement follows the URL.
+    const [adminStatus, setBatchStatus] = useState("Active");
+    const batchStatus = isAdmin ? adminStatus : isInactive ? "Inactive" : "Active";
 
-    useEffect(() => {
-        if (!isAdmin) {
-            setBatchStatus(isInactive ? "Inactive" : "Active");
-        }
-    }, [isInactive, isAdmin]);
-            // console.log("inactive",batchStatus)
-
-    const [selectedBatch, setSelectedBatch] = useState(null);
+    const [pickedBatch, setSelectedBatch] = useState(null);
 
    
 
@@ -67,23 +59,25 @@ export default function CourseSelection({ onBatchSelect,isAdmin }) {
                 batch.status.toLowerCase() === batchStatus.toLowerCase() &&
                 (isAdmin || batch.Placement === mentorId)// if isAdmin is True show all batch else only batches where the placement trainer/mentor matches mentorId are shown.
         ),
-    [batchData, selectedCourse, batchStatus, isAdmin, mentorId]
+    [selectedCourse, batchStatus, isAdmin, mentorId]
 );
     // --------------------------
 
-    // console.log("selected status batches :", filteredBatches);
 
     // Get number of students in a batch
     const getStudentCount = (batchId) =>
         dummyUsers.filter((student) => student.batchId === batchId).length;
 
-    // Automatically select the first available batch
-    useEffect(() => {
-        const firstBatchId = filteredBatches[0]?.batchId || null;
+    // Keep the user's pick if it is still in the list, otherwise default
+    // to the first available batch.
+    const selectedBatch = filteredBatches.some((b) => b.batchId === pickedBatch)
+        ? pickedBatch
+        : filteredBatches[0]?.batchId || null;
 
-        setSelectedBatch(firstBatchId);
-        onBatchSelect?.(firstBatchId);
-    }, [filteredBatches, onBatchSelect]);
+    // Tell the parent which batch is shown
+    useEffect(() => {
+        onBatchSelect?.(selectedBatch);
+    }, [selectedBatch, onBatchSelect]);
 
     // Course selection
     const handleCourseChange = (courseId) => {
@@ -94,7 +88,6 @@ export default function CourseSelection({ onBatchSelect,isAdmin }) {
     // Batch selection
     const handleBatchSelect = (batchId) => {
         setSelectedBatch(batchId);
-        onBatchSelect?.(batchId);
     };
 
     return (

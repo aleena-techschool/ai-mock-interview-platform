@@ -1,4 +1,3 @@
-import CoureWiseStud from "../Student_Batches/CourseStud"
 import CourseWiseTrend from "./CoursewiseTrend"
 import PlacementCards from "./PlacementCards"
 import PlacementTrend from "./PlacementTrend"

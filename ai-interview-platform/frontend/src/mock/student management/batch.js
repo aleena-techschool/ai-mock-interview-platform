@@ -1,4 +1,3 @@
-import { placement } from "./mentorDetails";
 
 export const batchData = [
     {

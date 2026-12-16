@@ -823,12 +823,10 @@
 
 
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { dummyUsers } from "../../../mock/authData";
 import { batchData } from "../../../mock/student management/batch";
 
 export default function StudentTable({ selectedBatchId }) {
-  const navigate = useNavigate();
 
   const [search, setSearch] = useState("");
   const [currentPage, setCurrentPage] = useState(1);

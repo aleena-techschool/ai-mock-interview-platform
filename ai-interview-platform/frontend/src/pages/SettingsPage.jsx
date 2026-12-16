@@ -2,8 +2,9 @@ import Sidebar from "../features/dashboard/Sidebar";
 import TopBar from "../features/dashboard/TopBar";
 import SettingsSidebar from "../features/settings/SettingsSidebar";
 import SetPassword from "../features/settings/SetPassword";
+import ProfileInfo from "../features/settings/ProfileInfo";
 
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 
 export default function SettingsPage() {
   return (
@@ -44,7 +45,13 @@ export default function SettingsPage() {
                 {/* /settings */}
                 <Route
                   index
-                  element={null}
+                  element={<Navigate to="profile" replace />}
+                />
+
+                {/* /settings/profile */}
+                <Route
+                  path="profile"
+                  element={<ProfileInfo />}
                 />
 
                 {/* /settings/set-password */}
@@ -52,6 +59,8 @@ export default function SettingsPage() {
                   path="set-password"
                   element={<SetPassword />}
                 />
+
+                <Route path="*" element={<Navigate to="profile" replace />} />
 
               </Routes>
 

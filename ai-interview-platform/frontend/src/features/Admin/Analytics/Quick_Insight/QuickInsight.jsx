@@ -14,15 +14,6 @@ export default function QuickInsight(){
         (batch) => batch.end
     );
 
-    const completedBatchIds = completedBatches.map(
-        (batch) => batch.batchId
-    );
-
-    // Students from completed batches
-    const completedStudents = students.filter(
-        (student) =>
-            completedBatchIds.includes(student.batchId)
-    );
 
 
     // CURRENT MONTH 

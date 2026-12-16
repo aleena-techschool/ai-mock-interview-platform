@@ -1,4 +1,3 @@
-import React from "react";
 export default function InterviewTable({ data, onViewDetails }) {
     return (
         <div className="bg-white rounded-xl border border-gray-100 shadow-sm overflow-hidden">

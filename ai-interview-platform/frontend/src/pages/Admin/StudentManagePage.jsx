@@ -1,4 +1,4 @@
-import React, { useState,useCallback } from "react";
+import { useState, useCallback } from "react";
 
 import AdminSidebar from "../../features/Admin/Dashboard/Sidebar";
 import AdminTopBar from "../../features/Admin/Dashboard/Topbar";
@@ -8,7 +8,7 @@ import PageHeader from "../../features/Admin/common/PageHeader";
 import CourseCard from "../../features/Admin/StudentManagement/CourseCard";
 import CourseSelection from "../../features/Admin/StudentManagement/CourseSelection";
 import StudentTable from "../../features/Admin/StudentManagement/StudentTable";
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 
 export default function StudentManagePage() {
 
@@ -31,7 +31,6 @@ const handleBatchSelect = useCallback((batchId) => {
  const location=useLocation()
     const path=location.pathname
     const isAdmin= path.includes("admin")
-    console.log("ccccisadmin",isAdmin)
 
 
 
@@ -61,6 +60,13 @@ return (
        <div className="absolute top-[10px] right-6 z-50 -translate-y-1/2">
         <TodayDate />
     </div>
+
+      <Link
+        to="/admin/add-student"
+        className="absolute right-6 bottom-0 inline-flex items-center gap-1.5 h-9 px-4 rounded-xl bg-blue-600 text-sm font-semibold text-white shadow-sm hover:bg-blue-700"
+      >
+        + Add Student
+      </Link>
       
     </div>
 

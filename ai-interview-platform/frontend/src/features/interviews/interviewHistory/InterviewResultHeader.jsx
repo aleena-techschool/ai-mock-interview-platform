@@ -1,13 +1,11 @@
 
 import { useNavigate } from "react-router-dom";
-import Breadcrumbs from "../../Admin/common/Breadcrumbs";
 
 export default function InterviewResultHeader({
   interview,
   activeTab,
   setActiveTab,
   isStudent,
-  studId
 }) {
   const navigate = useNavigate();
 

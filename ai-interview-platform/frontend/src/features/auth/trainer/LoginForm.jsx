@@ -3,10 +3,9 @@ import { useNavigate } from "react-router-dom";
 import email from "../../../assets/email.png";
 import eye from "../../../assets/eye.png";
 import lock from "../../../assets/lock.png";
-import user from "../../../assets/user.png"
 import InputField from "../../../components/ui/InputField";
 import logo from "../../../assets/logo.svg";
-import { Trainers } from "../../../mock/authData";
+import { login, ROLES } from "../../../services/authService";
 import { useDispatch } from "react-redux";
 import { setCredentials } from "../authSlice";
 
@@ -25,25 +24,15 @@ export default function TrainerLoginForm() {
             return;
         }
         setLoading(true);
-        const user = Trainers.find(
-            (u) =>
-
-                u.email === form.email &&
-                u.password === form.password
-        );
-        if (user) {
-            dispatch(
-                setCredentials({
-                    user: user,
-                    token: "dummy-token"
-                })
-            );
-            navigate("/trainer/dashboard")
-        } else {
-            setError("Invalid credentials. Please try again.");
+        try {
+            const session = await login(ROLES.TRAINER, form);
+            dispatch(setCredentials(session));
+            navigate("/trainer/dashboard", { replace: true });
+        } catch (err) {
+            setError(err.message || "Login failed. Please try again.");
+        } finally {
+            setLoading(false);
         }
-
-        setLoading(false);
     };
 
     return (

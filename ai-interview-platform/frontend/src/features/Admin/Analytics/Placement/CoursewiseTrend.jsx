@@ -66,7 +66,6 @@ const courseWisePlacement = getCourseWisePlacementRate(
     courseData
 );
 
-console.log(courseWisePlacement);
     return(
         <div className="bg-white w-full rounded-xl border border-gray-100 shadow-sm p-5">
 

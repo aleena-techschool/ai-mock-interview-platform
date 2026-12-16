@@ -33,7 +33,6 @@ export default function InterviewResultDetailsPage() {
 
   const isTrainer=(location.pathname.includes("trainer"))
 
-  console.log("isTrainer :",isTrainer)
  
 
   // Active tab

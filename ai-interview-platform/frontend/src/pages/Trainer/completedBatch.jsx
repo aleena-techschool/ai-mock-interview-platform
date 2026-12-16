@@ -6,7 +6,7 @@ import TrainerTopBar from "../../features/Trainer/dashboard/Topbar";
 export default function CompletedBatch() {
   const user = useSelector((state) => state.auth.user);
 
-  const trainerId = user ? user.trainerId : "MTR002";
+  const trainerId = user?.trainerId;
 
   return (
   <div className="min-h-screen bg-blue-50">

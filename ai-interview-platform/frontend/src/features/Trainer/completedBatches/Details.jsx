@@ -1,5 +1,4 @@
 import { batchData } from "../../../mock/student management/batch"
-import { mentors } from "../../../mock/student management/mentorDetails"
 import { dummyUsers } from "../../../mock/authData"
 
 import { useState } from "react"
@@ -11,7 +10,7 @@ export default function InactiveContent({trainerId}){
   // take active batch details
 
     const activeBatches=batchData.filter((batch)=>{
-               return batch.trainerId==trainerId & batch.status==="Active" 
+               return batch.trainerId===trainerId && batch.status==="Active" 
     })
 
     const BatchCount=activeBatches.length
@@ -30,19 +29,17 @@ export default function InactiveContent({trainerId}){
     const countPlacement=plcementActive.length
 
     const completedBatches=batchData.filter((batch)=>{
-               return batch.trainerId==trainerId & batch.status==="Inactive" 
+               return batch.trainerId===trainerId && batch.status==="Inactive" 
     })
 
     const countCompleted=completedBatches.length
-
-    console.log("  dats :",BatchCount,totalStudents,countCompleted,countPlacement,trainerId)
 
 
 // take compleeted batch details
 
 
 
-    const [batches, setBatches] = useState(activeBatches);
+    const [batches, setBatches] = useState(completedBatches);
 
 const handlePlacementStatusChange = (batchId) => {
   setBatches((prevBatches) =>
@@ -50,10 +47,8 @@ const handlePlacementStatusChange = (batchId) => {
       if (batch.batchId === batchId) {
         const updatedBatch = {
           ...batch,
-          placedStatus: !batch.placedStatus,
+          placementStatus: !batch.placementStatus,
         };
-
-        console.log("Placement status changed:", updatedBatch);
 
         return updatedBatch;
       }
@@ -80,7 +75,7 @@ const handlePlacementStatusChange = (batchId) => {
   {/* Active Batches */}
   <section>
     <ActiveBatches
-      batches={completedBatches}
+      batches={batches}
       onPlacementStatusChange={handlePlacementStatusChange}
     />
   </section>

@@ -5,7 +5,6 @@ export default function InactiveBatchTable({
     onBatchSelect,
 }) {
 
-    console.log("batch length :",batches.length)
     // if no students
     if (batches.length === 0) {
         return (

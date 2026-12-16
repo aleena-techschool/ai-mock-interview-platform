@@ -115,11 +115,14 @@ export default function InterviewSessionPage() {
 
   useEffect(() => {
     if (roomPhase !== "live") return;
-    if (secondsLeft <= 0) {
-      endInterview();
-      return;
-    }
-    const t = setTimeout(() => setSecondsLeft((s) => s - 1), 1000);
+    const t = setTimeout(() => {
+      if (secondsLeft <= 1) {
+        setSecondsLeft(0);
+        endInterview();
+      } else {
+        setSecondsLeft((s) => s - 1);
+      }
+    }, 1000);
     return () => clearTimeout(t);
   }, [roomPhase, secondsLeft, endInterview]);
 
@@ -127,52 +130,55 @@ export default function InterviewSessionPage() {
     secondsLeft <= 60 ? "#dc2626" : secondsLeft <= 300 ? "#d97706" : "#16a34a";
 
   // ── Conversation engine ───────────────────────────────────────────────
-  const script = useRef(buildScript(interview || { role: "Interview", topics: [] })).current;
-  const [stepIndex, setStepIndex] = useState(-1);
-  const [stage, setStage] = useState("idle"); // idle | ai-asking | listening | wrap
+  const [script] = useState(() =>
+    buildScript(interview || { role: "Interview", topics: [] })
+  );
+  const [stepIndex, setStepIndex] = useState(0);
+  const [turnStage, setTurnStage] = useState("idle"); // idle | ai-asking | listening
   const [transcript, setTranscript] = useState([]);
   const transcriptEndRef = useRef(null);
   const answerCounter = useRef(0);
+
+  // "wrap" is derived: once every scripted step is done we are wrapping up.
+  const stage = stepIndex >= script.length ? "wrap" : turnStage;
 
   useEffect(() => {
     transcriptEndRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, [transcript]);
 
   useEffect(() => {
-    if (roomPhase !== "live") return;
-    if (stepIndex === -1) {
-      setStepIndex(0);
-      return;
-    }
-    if (stepIndex >= script.length) {
-      setStage("wrap");
-      return;
-    }
+    if (roomPhase !== "live" || stepIndex >= script.length) return;
 
     const current = script[stepIndex];
-    setStage("ai-asking");
-    setTranscript((prev) => [
-      ...prev,
-      { speaker: "AI", text: current.text, ts: Date.now() },
-    ]);
+    const timers = [];
+    const schedule = (fn, ms) => timers.push(setTimeout(fn, ms));
 
-    const speakingTimer = setTimeout(() => {
-      setStage("listening");
-      const answerTimer = setTimeout(() => {
-        const answer = MOCK_ANSWERS[answerCounter.current % MOCK_ANSWERS.length];
-        answerCounter.current += 1;
-        setTranscript((prev) => [
-          ...prev,
-          { speaker: "You", text: answer, ts: Date.now() },
-        ]);
-        setTimeout(() => setStepIndex((i) => i + 1), 900);
-      }, 4200 + Math.random() * 2200);
-      return () => clearTimeout(answerTimer);
-    }, 2600 + current.text.length * 18);
+    // AI asks the question
+    schedule(() => {
+      setTurnStage("ai-asking");
+      setTranscript((prev) => [
+        ...prev,
+        { speaker: "AI", text: current.text, ts: Date.now() },
+      ]);
+    }, 0);
 
-    return () => clearTimeout(speakingTimer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [stepIndex, roomPhase]);
+    // Student answers (mocked — replace with speech-to-text)
+    const speakingMs = 2600 + current.text.length * 18;
+    const answerMs = speakingMs + 4200 + Math.random() * 2200;
+    schedule(() => setTurnStage("listening"), speakingMs);
+    schedule(() => {
+      const answer = MOCK_ANSWERS[answerCounter.current % MOCK_ANSWERS.length];
+      answerCounter.current += 1;
+      setTranscript((prev) => [
+        ...prev,
+        { speaker: "You", text: answer, ts: Date.now() },
+      ]);
+    }, answerMs);
+    schedule(() => setStepIndex((i) => i + 1), answerMs + 900);
+
+    // Clear every pending timer (fixes leaks on unmount / StrictMode re-run)
+    return () => timers.forEach(clearTimeout);
+  }, [stepIndex, roomPhase, script]);
 
   if (!interview) {
     return (

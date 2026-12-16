@@ -1,3 +1,5 @@
+import { loadRegisteredStudents } from "./registeredStudents";
+
 export const dummyUsers = [
     {
         id: 1,
@@ -70,6 +72,9 @@ export const dummyUsers = [
         company:"TCS"
     },
 ];
+
+// Include students that an admin added through the Add Student page
+dummyUsers.push(...loadRegisteredStudents());
 
 export const Trainers=[
     {

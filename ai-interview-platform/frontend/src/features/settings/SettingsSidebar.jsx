@@ -1,4 +1,3 @@
-import React from "react";
 import { NavLink } from "react-router-dom";
 
 const settingsItems = [
@@ -75,26 +74,27 @@ const settingsItems = [
   //   ),
   // },
 
-  {
-    label: "Account Settings",
-    to: "/settings/account",
-    icon: (
-      <svg
-        className="w-5 h-5"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        viewBox="0 0 24 24"
-      >
-        <circle cx="12" cy="12" r="3" />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.5 1.5-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V20h-2v-.4a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.5-1.5.1-.1A1.7 1.7 0 008 15a1.7 1.7 0 00-1.5-1H6v-2h.5A1.7 1.7 0 008 11a1.7 1.7 0 00-.3-1.9l-.1-.1 1.5-1.5.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5V6h2v.4a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.5 1.5-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.5v2h-.5a1.7 1.7 0 00-1.5 1z"
-        />
-      </svg>
-    ),
-  },
+  // Account Settings: hidden until the page is built
+  //   {
+  //     label: "Account Settings",
+  //     to: "/settings/account",
+  //     icon: (
+  //       <svg
+  //         className="w-5 h-5"
+  //         fill="none"
+  //         stroke="currentColor"
+  //         strokeWidth="1.8"
+  //         viewBox="0 0 24 24"
+  //       >
+  //         <circle cx="12" cy="12" r="3" />
+  //         <path
+  //           strokeLinecap="round"
+  //           strokeLinejoin="round"
+  //           d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1-1.5 1.5-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V20h-2v-.4a1.7 1.7 0 00-1-1.5 1.7 1.7 0 00-1.9.3l-.1.1-1.5-1.5.1-.1A1.7 1.7 0 008 15a1.7 1.7 0 00-1.5-1H6v-2h.5A1.7 1.7 0 008 11a1.7 1.7 0 00-.3-1.9l-.1-.1 1.5-1.5.1.1a1.7 1.7 0 001.9.3 1.7 1.7 0 001-1.5V6h2v.4a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1 1.5 1.5-.1.1a1.7 1.7 0 00-.3 1.9 1.7 1.7 0 001.5 1h.5v2h-.5a1.7 1.7 0 00-1.5 1z"
+  //         />
+  //       </svg>
+  //     ),
+  //   },
 ];
 
 export default function SettingsSidebar() {

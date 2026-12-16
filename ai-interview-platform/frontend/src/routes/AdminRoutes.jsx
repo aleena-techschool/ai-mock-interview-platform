@@ -1,9 +1,11 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import RoleProtectedRoute from "./RoleProtectedRoute";
+import { ROLES } from "../services/authService";
 
 import AdminLoginPage from "../pages/Admin/AdminLoginPage";
 import AdminDashboardPage from "../pages/Admin/AdminDashboardPage";
 import StudentManagePage from "../pages/Admin/StudentManagePage";
+import AddStudentPage from "../pages/Admin/AddStudentPage";
 import MentorManagement from "../pages/Admin/MentorManagement";
 import MentorDetails from "../pages/Admin/MentorDetails";
 import PlacementManagement from "../pages/Admin/PlacementManagement";
@@ -20,15 +22,6 @@ import NotoficationPage from "../pages/Admin/NotificationPage";
 
 
 
-const AdminProtectedRoute = ({ children }) => {
-  const token = useSelector((state) => state.auth.token);
-
-  return token ? (
-    children
-  ) : (
-    <Navigate to="/admin" replace />
-  );
-};
 
 export default function AdminRoutes() {
   return (
@@ -44,9 +37,9 @@ export default function AdminRoutes() {
       <Route
         path="/dashboard"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <AdminDashboardPage />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
@@ -55,20 +48,30 @@ export default function AdminRoutes() {
       <Route
         path="/student-management"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <StudentManagePage />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
+
+      {/* /admin/add-student */}
+      <Route
+        path="/add-student"
+        element={
+          <RoleProtectedRoute role={ROLES.ADMIN}>
+            <AddStudentPage />
+          </RoleProtectedRoute>
+        }
+      />
 
       {/* admin/studentmanagement */}
       <Route
         path="/mentor-management"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <MentorManagement />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
@@ -76,9 +79,9 @@ export default function AdminRoutes() {
       <Route
         path="/mentor-details/:mentorId"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <MentorDetails />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
@@ -86,9 +89,9 @@ export default function AdminRoutes() {
       <Route
         path="/placement-management"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <PlacementManagement />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
@@ -96,9 +99,9 @@ export default function AdminRoutes() {
       <Route
         path="/batch/:batchId"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <PlacedStudents />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
@@ -106,36 +109,36 @@ export default function AdminRoutes() {
       <Route
         path="/reports"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <ReportPage />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/student-report"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <StudentReport />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/mentor-report"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <MentorReport />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/placement-report"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <PlacementReportPage />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
@@ -143,18 +146,18 @@ export default function AdminRoutes() {
       <Route
         path="/report/:batchId"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <PlacedStudents />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
     {/* platform-analytics */}
     <Route
         path="/platform-analytics"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <PlatformAnalytics />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
@@ -164,9 +167,9 @@ export default function AdminRoutes() {
       <Route
         path="/notifications"
         element={
-          <AdminProtectedRoute>
+          <RoleProtectedRoute role={ROLES.ADMIN}>
             <NotoficationPage />
-          </AdminProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 

@@ -12,7 +12,7 @@ import RecentActivities from "../../features/Admin/MentorManagement/RecentActivi
 
 import { mentors } from "../../mock/student management/mentorDetails";
 import { batchData } from "../../mock/student management/batch";
-import { dummyUsers } from "../../mock/adminAuthData";
+import { dummyUsers } from "../../mock/authData";
 
 export default function MentorDetails(){
 

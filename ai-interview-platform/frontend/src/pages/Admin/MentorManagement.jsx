@@ -1,4 +1,4 @@
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState } from "react";
 
 import AdminSidebar from "../../features/Admin/Dashboard/Sidebar";
 import AdminTopBar from "../../features/Admin/Dashboard/Topbar";
@@ -89,12 +89,6 @@ export default function MentorManagement() {
     );
 
 
-    // Reset pagination when filter/search changes
-    useEffect(() => {
-        setCurrentPage(1);
-    }, [activeTab, search]);
-
-
     return (
         <div className="flex h-screen overflow-hidden">
 
@@ -152,10 +146,10 @@ export default function MentorManagement() {
 
                         <MentorStatusBar
                             activeTab={activeTab}
-                            setActiveTab={setActiveTab}
+                            setActiveTab={(tab) => { setActiveTab(tab); setCurrentPage(1); }}
 
                             search={search}
-                            setSearch={setSearch}
+                            setSearch={(value) => { setSearch(value); setCurrentPage(1); }}
 
                             activeCount={activeCount}
                             inactiveCount={inactiveCount}

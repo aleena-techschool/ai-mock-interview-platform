@@ -1,10 +1,8 @@
 import { useLocation, useParams } from "react-router-dom";
 import PlacementSidebar from "../../features/Placement/Dashboard/Sidebar";
-import PlacementTopBar from "../../features/Placement/Dashboard/TopBar";
 import InterviewInfo from "../../features/Placement/Interview/InterviewInfo";
 import Breadcrumbs from "../../features/Admin/common/Breadcrumbs";
 import TrainerSidebar from "../../features/Trainer/dashboard/Sidebar";
-import TrainerTopBar from "../../features/Trainer/dashboard/Topbar";
 import { dummyUsers } from "../../mock/authData";
 import { batchData } from "../../mock/student management/batch";
 
@@ -19,7 +17,6 @@ export default function StudentInterview() {
 
     const batchStatus=batch.status
 
-    console.log("student :",student," batchid :",batchId)
 
     const location=useLocation()
     const isPlacement=location.pathname.includes("placement")

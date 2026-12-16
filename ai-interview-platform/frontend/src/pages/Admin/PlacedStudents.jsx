@@ -15,7 +15,6 @@ export default function PlacedStudents() {
     const isAdmin=location.pathname.includes("admin")
     
 
-    console.log("placement batch:", batchId);
 
     // Find selected batch
     const selectedBatch = batchData.find(
