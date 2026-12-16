@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import { useSelector } from "react-redux";
+import RoleProtectedRoute from "./RoleProtectedRoute";
+import { ROLES } from "../services/authService";
 
 import LoginPage from "../pages/LoginPage";
 import DashboardPage from "../pages/DashboardPage";
@@ -14,11 +15,6 @@ import ResumeAnalyzerPage from "../pages/ResumeAnalyzerPage";
 import RoadmapPage from "../pages/RoadMapPage";
 import NotificationPage from "../pages/NotificationPage";
 
-const ProtectedRoute = ({ children }) => {
-  const token = useSelector((state) => state.auth.token);
-
-  return token ? children : <Navigate to="/login" replace />;
-};
 
 export default function UserRoutes() {
   return (
@@ -28,99 +24,99 @@ export default function UserRoutes() {
       <Route
         path="/dashboard"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.STUDENT}>
             <DashboardPage />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/interviews"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.STUDENT}>
             <InterviewsPage />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/interviews/:id/prepare"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.STUDENT}>
             <InterviewPreparePage />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/interviews/:id/session"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.STUDENT}>
             <InterviewSessionPage />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/settings/*"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.STUDENT}>
             <SettingsPage />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/history"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.STUDENT}>
             <InterviewHistoryPage />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/history/:id"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.STUDENT}>
             <InterviewResultDetailsPage />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/resume"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.STUDENT}>
             <ResumeAnalyzerPage />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/questions"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.STUDENT}>
             <QuestionBankPage />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/roadmap"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.STUDENT}>
             <RoadmapPage />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 
       <Route
         path="/notifications"
         element={
-          <ProtectedRoute>
+          <RoleProtectedRoute role={ROLES.STUDENT}>
             <NotificationPage />
-          </ProtectedRoute>
+          </RoleProtectedRoute>
         }
       />
 

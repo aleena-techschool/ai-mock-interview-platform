@@ -11,14 +11,13 @@ export default function BatchDetails() {
 
   const user = useSelector((state) => state.auth.user);
 
-    const trainerId = user ? user.trainerId : "MTR002";
+    const trainerId = user?.trainerId;
 
   const { batchId } = useParams();
 
   const batch=batchData.find((b)=>b.batchId==batchId)
   const batchStatus=batch.status
 
-  console.log("batchstatus :",batchStatus,batch,batchId)
 
 
 

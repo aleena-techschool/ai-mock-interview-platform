@@ -1,5 +1,4 @@
 import Interviewanalytics from "../../features/Admin/Analytics/Interview/InterviewAnalytics";
-import WeekTrend from "../../features/Admin/Analytics/Interview/WeekTrend";
 import PlacementAnalytics from "../../features/Admin/Analytics/Placement/Placementanalytics";
 import QuickInsight from "../../features/Admin/Analytics/Quick_Insight/QuickInsight";
 import StudentBatchCard from "../../features/Admin/Analytics/Student_Batches/StudBatchCard";

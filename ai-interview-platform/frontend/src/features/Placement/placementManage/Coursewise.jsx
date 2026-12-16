@@ -176,7 +176,7 @@ export default function StatsCard({ id }) {
                 {/* Table Body */}
                 <tbody className="divide-y divide-gray-100">
 
-                    {courseWiseData.map((course, index) => {
+                    {courseWiseData.map((course) => {
 
                         const hasData =
                             course.totalInterviews !== null;

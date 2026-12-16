@@ -8,7 +8,7 @@ import lock from "../../../assets/lock.png";
 import InputField from "../../../components/ui/InputField";
 import logo from "../../../assets/logo.svg";
 
-import { placementTrainers } from "../../../mock/authData";
+import { login, ROLES } from "../../../services/authService";
 
 import { useDispatch } from "react-redux";
 import { setCredentials } from "../authSlice";
@@ -27,39 +27,23 @@ export default function PlacementLoginForm() {
   const [error, setError] = useState("");
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError("");
-
-    if (!form.email || !form.password) {
-      setError("All fields are required.");
-      return;
-    }
-
-    setLoading(true);
-
-    const user = placementTrainers.find(
-      (u) =>
-        u.email === form.email &&
-        u.password === form.password
-    );
-
-    console.log("loggined user :",user)
-
-    if (user) {
-      dispatch(
-        setCredentials({
-          user: user,
-          token: "dummy-token",
-        })
-      );
-
-      navigate("/placement/dashboard");
-    } else {
-      setError("Invalid credentials. Please try again.");
-    }
-
-    setLoading(false);
-  };
+        e.preventDefault();
+        setError("");
+        if (!form.email || !form.password) {
+            setError("All fields are required.");
+            return;
+        }
+        setLoading(true);
+        try {
+            const session = await login(ROLES.PLACEMENT, form);
+            dispatch(setCredentials(session));
+            navigate("/placement/dashboard", { replace: true });
+        } catch (err) {
+            setError(err.message || "Login failed. Please try again.");
+        } finally {
+            setLoading(false);
+        }
+    };
 
   return (
     <div

@@ -50,7 +50,6 @@ export default function TrainerStatsCard({
     },
   ];
 
-  console.log("stas :",batches,students,placed,completed)
 
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

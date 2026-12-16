@@ -30,6 +30,8 @@ function mockAnalyzeResume() {
 }
 
 // ─── Countdown timer hook ────────────────────────────────────────────────────
+const WINDOW = 3 * 60; // join window after scheduled time, in seconds
+
 function useInterviewTimer(scheduledDateStr, scheduledTimeStr) {
   const getScheduled = useCallback(() => {
     const [year, month, day] = scheduledDateStr.split("-").map(Number);
@@ -42,7 +44,6 @@ function useInterviewTimer(scheduledDateStr, scheduledTimeStr) {
 
   const [phase, setPhase] = useState("waiting");
   const [secondsLeft, setSecondsLeft] = useState(null);
-  const WINDOW = 3 * 60;
 
   useEffect(() => {
     const tick = () => {

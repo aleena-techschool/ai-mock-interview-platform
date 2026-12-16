@@ -1,6 +1,10 @@
-import React, { useState } from "react";
+import { useState } from "react";
+import { useSelector } from "react-redux";
+import { changePassword } from "../../services/authService";
 
 export default function SetPassword() {
+  const user = useSelector((state) => state.auth.user);
+  const [saving, setSaving] = useState(false);
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
 
@@ -24,7 +28,7 @@ export default function SetPassword() {
     passwordRequirements.number &&
     passwordRequirements.special;
 
- const handleSubmit = (e) => {
+ const handleSubmit = async (e) => {
   e.preventDefault();
 
   setError("");
@@ -57,9 +61,16 @@ export default function SetPassword() {
   }
 
   // Everything is valid
-  console.log("Password:", password);
-
-  setSuccess("Password has been set successfully.");
+  setSaving(true);
+  try {
+    await changePassword(user, password);
+    setSuccess("Password has been set successfully.");
+  } catch (err) {
+    setError(err.message);
+    return;
+  } finally {
+    setSaving(false);
+  }
 
   // Clear form
   setPassword("");
@@ -297,12 +308,13 @@ export default function SetPassword() {
 
           <button
   type="submit"
+  disabled={saving}
   className="flex-shrink-0 px-5 py-3 rounded-xl
              bg-green-600 text-white text-sm font-semibold
-             hover:bg-green-700
+             hover:bg-green-700 disabled:opacity-60
              transition-all"
 >
-  Set Password
+  {saving ? "Saving..." : "Set Password"}
 </button>
 
         </div>

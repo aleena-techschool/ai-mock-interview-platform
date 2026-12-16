@@ -47,12 +47,9 @@ export default function Notifications({notificationData}) {
     return `${Math.floor(days / 7)} weeks ago`;
   };
 
-  // Handle filter click  now  doesn't add type to notification so when selcet a filter 
-//   we does not get any notification under any type
-
+  // Each notification carries a `type` (Batch / Course / Student / Placement)
   const handleFilter = (filter) => {
-    // setActiveFilter(filter);
-    console.log("Filter clicked:", filter);
+    setActiveFilter(filter);
   };
 
   // Filter notifications
@@ -94,8 +91,6 @@ export default function Notifications({notificationData}) {
           : notification
       )
     );
-
-    console.log("Notification clicked:", id);
   };
 
   return (

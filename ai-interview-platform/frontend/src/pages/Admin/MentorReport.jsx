@@ -3,7 +3,7 @@ import MentorStatusBar from "../../features/Admin/MentorManagement/StatusBar";
 import MentorCard from "../../features/Admin/MentorManagement/MentorCard";
 import Breadcrumbs from "../../features/Admin/common/Breadcrumbs";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 
 import { mentors } from "../../mock/student management/mentorDetails";
 import { batchData } from "../../mock/student management/batch";
@@ -71,11 +71,6 @@ export default function MentorReport() {
     currentPage * mentorsPerPage
   );
 
-  // Reset to first page when filter/search changes
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [activeTab, search]);
-
   return (
     <div className="flex min-h-screen">
       <AdminSidebar />
@@ -111,9 +106,9 @@ export default function MentorReport() {
           <section className="mt-6">
             <MentorStatusBar
               activeTab={activeTab}
-              setActiveTab={setActiveTab}
+              setActiveTab={(tab) => { setActiveTab(tab); setCurrentPage(1); }}
               search={search}
-              setSearch={setSearch}
+              setSearch={(value) => { setSearch(value); setCurrentPage(1); }}
               activeCount={activeCount}
               inactiveCount={inactiveCount}
               totalCount={mentors.length}

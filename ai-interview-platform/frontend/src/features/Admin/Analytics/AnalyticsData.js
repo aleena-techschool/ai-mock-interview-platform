@@ -158,9 +158,6 @@ const courseWiseStudents = courseData.map((course) => {
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
 
-    // Get number of days in current month
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-
     // Find first day of month
     const firstDay = new Date(year, month, 1);
 

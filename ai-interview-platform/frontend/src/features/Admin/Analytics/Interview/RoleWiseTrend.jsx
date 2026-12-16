@@ -51,7 +51,7 @@ export default function RoleWiseTrend(){
       </Pie>
 
       <Tooltip
-        formatter={(value, name, props) => {
+        formatter={(value, name) => {
           const total = data.reduce(
             (sum, item) => sum + item.total,
             0

@@ -2,7 +2,6 @@ import { useSelector } from "react-redux";
 import PlacementSidebar from "../../features/Placement/Dashboard/Sidebar";
 import PlacementTopBar from "../../features/Placement/Dashboard/TopBar";
 import StatsCard from "../../features/Placement/placementManage/StatsCard";
-import CourseSelection from "../../features/Admin/StudentManagement/CourseSelection";
 import CourseWise from "../../features/Placement/placementManage/Coursewise";
 import PlacedStudents from "../../features/Placement/placementManage/PlacedTable";
 
@@ -13,7 +12,7 @@ export default function PlacementPage(){
 
      const user = useSelector((state) => state.auth.user);
      
-    const mentorId = user ? user.mentorId :  "MTR011";
+    const mentorId = user?.mentorId;
 
     return(
         <div className="h-screen overflow-hidden bg-gradient-to-br from-sky-50 via-blue-50 to-white">

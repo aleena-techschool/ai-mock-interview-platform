@@ -3,7 +3,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 export default function TopBar() {
   const user = useSelector((state) => state.auth.user);
-  const studentId = user?.studentId || "STU001";
   const name = user?.name || "Arjun";
 
   const hour = new Date().getHours();

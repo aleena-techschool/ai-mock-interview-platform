@@ -130,7 +130,6 @@ const monthIndex = monthMap[month];
   const selectedYear = Number(year);
   
  
-  console.log("mothindex ",month)
 
 
 

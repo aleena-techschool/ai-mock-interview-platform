@@ -17,7 +17,7 @@ export default function InterviewHistoryPage() {
   // LOGGINED USER
   // ==========================================
     const user = useSelector((state) => state.auth.user)
-    const userId=user ? user.studentId  : "STU001"
+    const userId = user?.studentId
 
     //=====================================
     // interviewresults of loggies user
@@ -162,7 +162,6 @@ export default function InterviewHistoryPage() {
   // ==========================================
 
   const handleFilterChange = (filter) => {
-    console.log("Type selected:", filter);
 
     setActiveFilter(filter);
 
@@ -177,10 +176,6 @@ export default function InterviewHistoryPage() {
   const handleDifficultyChange = (
     difficulty
   ) => {
-    console.log(
-      "Difficulty selected:",
-      difficulty
-    );
 
     setActiveDiff(difficulty);
 
@@ -193,7 +188,6 @@ export default function InterviewHistoryPage() {
   // ==========================================
 
   const handleSearchChange = (value) => {
-    console.log("Search:", value);
 
     setSearch(value);
 

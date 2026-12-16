@@ -8,7 +8,7 @@ import { batchData } from "../../mock/student management/batch";
 export default function PlacedstudentPage() {
   const user = useSelector((state) => state.auth.user);
 
-  const trainerId = user ? user.trainerId : "MTR002";
+  const trainerId = user?.trainerId;
 
   const trainerBatches = batchData.filter(
     (b) => b.trainerId === trainerId
